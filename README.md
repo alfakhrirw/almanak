@@ -11,6 +11,14 @@ Almanak has no server and no account of its own. It contacts one outside service
 
 It is an early version. It has been tested in simulators and on one Mac, not yet on a real iPhone or iPad.
 
+## Download for the Mac
+
+1. Get the zip from the [latest release](https://github.com/alfakhrirw/almanak/releases/latest) and open it
+2. Move Almanak to your Applications folder and open it. macOS says it can't check the app, because Almanak isn't registered with Apple, which costs money every year. Close that message
+3. Open System Settings, then Privacy & Security, scroll down and choose Open Anyway. [Apple explains this step](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unidentified-developer-mh40616/mac). Do it only if you trust this page. You can also build the app yourself, as described below
+
+macOS may ask for calendar access again after you install a newer version.
+
 ## What you need
 
 - To run it: macOS 15, iOS 18 or iPadOS 18, or later
@@ -20,6 +28,7 @@ It is an early version. It has been tested in simulators and on one Mac, not yet
 ## Mac
 
 - Build the app with its widgets: `scripts/make-app.sh`, which creates `build/Almanak.app`
+- Build the zip for a release, for Apple and Intel chips: `scripts/make-app.sh download`
 - Sample data: `open -n build/Almanak.app --args --demo`
 - Interface check, with the screen unlocked and the Mac left alone for two minutes: `scripts/make-app.sh debug`, then `build/Almanak.app/Contents/MacOS/Almanak --demo --self-check <folder>`. Add `--more` for the second half
 
