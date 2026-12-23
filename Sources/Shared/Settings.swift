@@ -12,10 +12,13 @@ extension UserDefaults {
     /// The app's settings. The widgets read the checked calendars and the chosen set from here.
     static let almanak: UserDefaults = {
         #if os(iOS)
-        UserDefaults(suiteName: "group.id.almanak") ?? .standard
+        // Without the shared group, which signing may leave out, iOS would not keep what is saved under its name.
+        guard let group = Bundle.main.object(forInfoDictionaryKey: "AlmanakGroup") as? String,
+              FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: group) != nil else { return .standard }
+        return UserDefaults(suiteName: group) ?? .standard
         #else
         // The widget is a separate, sandboxed process that may only read the app's settings.
-        Bundle.main.bundleIdentifier == "id.almanak.mac" ? .standard : UserDefaults(suiteName: "id.almanak.mac") ?? .standard
+        return Bundle.main.bundleIdentifier == "id.almanak.mac" ? .standard : UserDefaults(suiteName: "id.almanak.mac") ?? .standard
         #endif
     }()
 

@@ -9,7 +9,7 @@ A free calendar for the Mac, iPhone and iPad. It shows the calendars already on 
 
 Almanak has no server and no account of its own. It contacts one outside service itself, and only if you set up the weather, as described below.
 
-It is an early version. It has been tested in simulators and on one Mac, not yet on a real iPhone or iPad.
+It is an early version. It has been tested in simulators and on one Mac. It opens on a real iPhone, but its features haven't been tested there yet, and it hasn't run on a real iPad.
 
 ## Download for the Mac
 
@@ -34,7 +34,7 @@ macOS may ask for calendar access again after you install a newer version.
 
 ## iPhone and iPad
 
-- Open `Almanak.xcodeproj` and run the `AlmanakPhone` scheme. For your own device, choose your team under Signing & Capabilities for both `AlmanakPhone` and `AlmanakWidgets`. If Xcode says an identifier is taken, change `id.almanak` and `group.id.almanak` to names of your own
+- Open `Almanak.xcodeproj` and run the `AlmanakPhone` scheme. For your own device, choose your team under Signing & Capabilities for both `AlmanakPhone` and `AlmanakWidgets`. Do this in the Xcode window at least once, because `xcodebuild` alone doesn't register the app group the widgets need. If Xcode says an identifier is taken, change `id.almanak` to a name of your own. The app and its widgets share settings through an app group, whose name includes your team, so it is always your own
 - Interface tests in a simulator: `scripts/test-phone.sh`. It waits if another test run is using the same simulator
 - `testRealCalendar` and `testWidgets` use the simulator's own calendar and are skipped until access is allowed there. `testWidgets` also removes every Almanak widget from that simulator
 - Sample data: the `--demo` launch argument
@@ -46,8 +46,9 @@ macOS may ask for calendar access again after you install a newer version.
 - `Sources/AppShared`: the model, editors and Offer Times, used by both apps
 - `Sources/Almanak` (Mac), `Sources/iPhone` (iPhone and iPad, whose own views start with `Pad`), `Sources/Widgets`
 - `DESIGN.md` records the design direction
+- `scripts/draw-icon.swift` draws the app icon
 
-The Mac app is built by `Package.swift`. Xcode builds the iPhone and iPad app and all widgets.
+The Mac app is built by `Package.swift`. Xcode builds the iPhone and iPad app and all widgets. The Mac widgets have a target of their own, `AlmanakMacWidgets`, with the same code.
 
 ## Widgets and new invitations
 

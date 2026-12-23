@@ -14,7 +14,7 @@ extension=build/xcode-mac/Build/Products/${(C)configuration}/AlmanakWidgets.appe
 
 if [[ -d $xcode ]]; then
   # The two builds do not depend on each other.
-  DEVELOPER_DIR=$xcode xcodebuild -quiet -project Almanak.xcodeproj -scheme AlmanakWidgets -configuration ${(C)configuration} \
+  DEVELOPER_DIR=$xcode xcodebuild -quiet -project Almanak.xcodeproj -scheme AlmanakMacWidgets -configuration ${(C)configuration} \
     -destination 'platform=macOS,arch=arm64' -derivedDataPath build/xcode-mac build &
   widgetBuild=$!
 fi
@@ -34,7 +34,7 @@ app=build/Almanak.app
 rm -rf $app/Contents/PlugIns
 mkdir -p $app/Contents/MacOS $app/Contents/Resources
 cp Resources/Info.plist $app/Contents/Info.plist
-cp LICENSE $app/Contents/Resources/LICENSE
+cp LICENSE Resources/AppIcon.icns $app/Contents/Resources/
 # A new file, not new contents in the old one: macOS stops a running copy whose program file changes.
 rm -f $app/Contents/MacOS/Almanak
 cp "$binary" $app/Contents/MacOS/Almanak

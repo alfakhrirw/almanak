@@ -320,8 +320,13 @@ final class PhoneUITests: XCTestCase {
         tab("Tasks"); picture("dark-tasks")
         XCUIDevice.shared.orientation = .landscapeLeft
         defer { XCUIDevice.shared.orientation = .portrait }
-        tab("Calendar"); picture("dark-landscape")
+        // A tap during the rotation misses the tab.
+        Thread.sleep(forTimeInterval: 1.5)
+        XCTAssertGreaterThan(app.frame.width, app.frame.height, "The app turns with the phone")
+        tab("Calendar"); expect(app.tabBars.buttons["Calendar"].firstMatch, "The tab bar shows in landscape")
+        XCTAssertTrue(app.tabBars.buttons["Calendar"].firstMatch.isSelected, "The calendar opens in landscape"); picture("dark-landscape")
         XCUIDevice.shared.orientation = .portrait
+        Thread.sleep(forTimeInterval: 1.5)
         app.buttons["View"].tap(); app.buttons["Day"].tap(); picture("dark-day")
         app.buttons["Add"].tap(); app.textFields.firstMatch.typeText("Rapat besok jam 10"); picture("dark-entry")
     }
