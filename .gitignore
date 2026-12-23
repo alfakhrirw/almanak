@@ -1,0 +1,9 @@
+.build/
+.build-tests/
+.swiftpm/
+build/
+xcuserdata/
+*.xcresult
+.DS_Store
+# Working notes from building the app
+anti-slop/
